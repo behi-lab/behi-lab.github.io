@@ -101,6 +101,10 @@ a { color: inherit; }
 .people-list li { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 7px 0; }
 .people-list .name { font-weight: 600; min-width: 200px; }
 .people-list .role { color: var(--muted); }
+.people-list.cols li { display: grid; grid-template-columns: 200px 130px 300px 1fr; gap: 2px 24px; }
+.people-list.cols .name { min-width: 0; }
+.people-list.cols .field { color: var(--muted); }
+.people-list.cols .next { color: var(--text); }
 
 /* People: cards (ALUMNI, COLLABORATOR) */
 .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
@@ -158,6 +162,8 @@ a { color: inherit; }
 
 @media (max-width: 560px) {
   .page-head { padding-top: 44px; }
+  .people-list.cols li { grid-template-columns: 1fr auto; padding: 9px 0; }
+  .people-list.cols .field, .people-list.cols .next { grid-column: 1 / -1; }
   .contact-grid { grid-template-columns: 1fr; gap: 4px; }
   .contact-grid dd { margin-bottom: 12px; }
 }
