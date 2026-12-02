@@ -131,7 +131,9 @@ a { color: inherit; }
 .pub-authors b { color: var(--text); font-weight: 600; }
 .pub-venue { margin: 2px 0 0; font-size: 14px; }
 .pub-legend { font-size: 13px; color: var(--muted); }
-.pat-nums { margin: 0; font-size: 14px; }
+.pat-lines { list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--muted); }
+.pat-lines li { padding: 0; border: 0; }
+.pat-div { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* Awards */
 .award-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 32px; }
