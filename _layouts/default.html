@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.title %}<title>{{ page.title }} | {{ site.title }}</title>{% else %}<title>{{ site.title }} | {{ site.lab_name }}</title>{% endif %}
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.lab_name | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/img/hero.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="BEHI.ai home">BEHI<span>.ai</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu"><span></span></label>
+      <nav class="site-nav" aria-label="Main">
+        <ul class="menu">
+          {% for item in site.data.navigation %}
+            {% assign show = true %}
+            {% if item.data %}{% assign n = site.data[item.data] | size %}{% if n == 0 %}{% assign show = false %}{% endif %}{% endif %}
+            {% if show %}
+              {% if item.children %}
+              <li class="has-children">
+                <span class="menu-parent" tabindex="0">{{ item.title }}</span>
+                <ul class="submenu">
+                  {% for c in item.children %}
+                    {% assign cshow = true %}
+                    {% if c.data %}{% assign cn = site.data[c.data] | size %}{% if cn == 0 %}{% assign cshow = false %}{% endif %}{% endif %}
+                    {% if cshow %}<li><a href="{{ c.url | relative_url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>{% endif %}
+                  {% endfor %}
+                </ul>
+              </li>
+              {% else %}
+              <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">{{ site.footer }}</div>
+  </footer>
+</body>
+</html>
