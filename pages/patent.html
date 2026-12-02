@@ -10,32 +10,27 @@ permalink: /PATENT
   {% assign total = nreg | plus: npen %}
   {% if total > 0 %}
   <nav class="year-nav" aria-label="Sections"><a href="#registered">Registered</a><a href="#pending">Pending</a></nav>
-  <section class="section pub-year" id="registered">
-    <h2>Registered<span>{{ nreg }}</span></h2>
+  {% assign kinds = "registered,pending" | split: "," %}
+  {% for kind in kinds %}
+  {% if kind == "registered" %}{% assign n = nreg %}{% else %}{% assign n = npen %}{% endif %}
+  {% if n > 0 %}
+  <section class="section pub-year" id="{{ kind }}">
+    <h2>{{ kind | capitalize }}<span>{{ n }}</span></h2>
     <ol class="pub-list">
-      {% for p in site.data.patents %}{% if p.registered %}
+      {% for p in site.data.patents %}
+      {% if kind == "registered" and p.registered == nil %}{% continue %}{% endif %}
+      {% if kind == "pending" and p.registered %}{% continue %}{% endif %}
       <li>
         <p class="pub-title">{{ p.title }}</p>
-        <p class="pat-nums">{{ p.numbers | join: " · " }}</p>
-        <p class="pub-authors">{{ p.registered | date: "%Y.%m.%d" }}{% if p.pending %} · {{ p.pending | join: " · " }}{% endif %}{% if p.pct %} · {{ p.pct }}{% endif %}</p>
+        <ul class="pat-lines">{% for l in p.lines %}<li>{{ l }}</li>{% endfor %}</ul>
+        {% if p.divisional %}<p class="pat-div">Divisional</p>
+        <ul class="pat-lines">{% for l in p.divisional %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
       </li>
-      {% endif %}{% endfor %}
-    </ol>
-  </section>
-  {% if npen > 0 %}
-  <section class="section pub-year" id="pending">
-    <h2>Pending<span>{{ npen }}</span></h2>
-    <ol class="pub-list">
-      {% for p in site.data.patents %}{% unless p.registered %}
-      <li>
-        <p class="pub-title">{{ p.title }}</p>
-        <p class="pat-nums">{{ p.numbers | join: " · " }}</p>
-        <p class="pub-authors">Filed {{ p.filed | date: "%Y.%m.%d" }}{% if p.pending %} · {{ p.pending | join: " · " }}{% endif %}{% if p.pct %} · {{ p.pct }}{% endif %}</p>
-      </li>
-      {% endunless %}{% endfor %}
+      {% endfor %}
     </ol>
   </section>
   {% endif %}
+  {% endfor %}
   {% else %}
   <section class="section"><p class="empty">To be updated.</p></section>
   {% endif %}
