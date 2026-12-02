@@ -1,0 +1,22 @@
+---
+layout: default
+title: COLLABORATOR
+permalink: /COLLABORATOR
+---
+<div class="container">
+  <header class="page-head"><h1>Collaborator</h1></header>
+  {% for g in site.data.collaborators %}
+  <section class="section">
+    <h2>{{ g.group }}</h2>
+    <div class="people-grid">
+      {% for p in g.people %}
+      <article class="person">
+        <h3>{{ p.name }}</h3>
+        {% if p.field %}<p>{{ p.field }}</p>{% endif %}
+        {% if p.url %}<p class="email"><a href="{{ p.url }}" rel="noopener">{{ p.url | remove: "https://" | remove: "http://" | remove: "/" }}</a></p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

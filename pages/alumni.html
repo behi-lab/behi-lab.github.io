@@ -1,0 +1,23 @@
+---
+layout: default
+title: ALUMNI
+permalink: /ALUMNI
+---
+<div class="container">
+  <header class="page-head"><h1>Alumni</h1></header>
+  {% for g in site.data.alumni %}
+  <section class="section">
+    <h2>{{ g.group }}</h2>
+    <div class="people-grid">
+      {% for p in g.people %}
+      <article class="person">
+        <h3>{{ p.name }}</h3>
+        {% if p.degree %}<p>{{ p.degree }}</p>{% endif %}
+        {% if p.field %}<p>{{ p.field }}</p>{% endif %}
+        {% if p.next %}<p class="next">→ {{ p.next }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

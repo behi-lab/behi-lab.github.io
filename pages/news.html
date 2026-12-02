@@ -1,0 +1,25 @@
+---
+layout: default
+title: NEWS
+permalink: /NEWS
+---
+<div class="container">
+  <header class="page-head"><h1>News</h1></header>
+  <section class="section">
+    {% assign n = site.data.news | size %}
+    {% if n > 0 %}
+    <ul class="item-list">
+      {% for x in site.data.news %}
+      <li>
+        <p>{{ x.date | date: "%Y.%m.%d" }}</p>
+        <h3>{% if x.link %}<a href="{{ x.link }}" rel="noopener">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</h3>
+        {% if x.text %}<p>{{ x.text }}</p>{% endif %}
+        {% if x.image %}<img src="{{ x.image | relative_url }}" alt="{{ x.title | escape }}" loading="lazy" decoding="async">{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">To be updated.</p>
+    {% endif %}
+  </section>
+</div>

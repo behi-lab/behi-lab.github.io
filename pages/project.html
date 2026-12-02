@@ -1,0 +1,24 @@
+---
+layout: default
+title: PROJECT
+permalink: /PROJECT
+---
+<div class="container">
+  <header class="page-head"><h1>Project</h1></header>
+  <section class="section">
+    {% assign n = site.data.projects | size %}
+    {% if n > 0 %}
+    <ul class="item-list">
+      {% for p in site.data.projects %}
+      <li>
+        <h3>{{ p.title }}</h3>
+        <p>{% if p.funder %}{{ p.funder }}{% endif %}{% if p.period %} · {{ p.period }}{% endif %}{% if p.role %} · {{ p.role }}{% endif %}</p>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">To be updated.</p>
+    {% endif %}
+  </section>
+</div>

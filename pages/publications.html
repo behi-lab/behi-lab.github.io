@@ -1,0 +1,40 @@
+---
+layout: default
+title: JOURNAL AND CONFERENCE
+permalink: /JOURNAL-AND-CONFERENCE
+---
+<div class="container">
+  <header class="page-head">
+    <h1>Journal &amp; Conference</h1>
+    <p class="pub-legend">✝ First author &nbsp; * Corresponding author &nbsp; <b>Bold</b> BEHI Lab member</p>
+  </header>
+  <nav class="year-nav" aria-label="Years">
+    {% for y in site.data.publications %}<a href="#y{{ y.year }}">{{ y.year }}</a>{% endfor %}
+  </nav>
+  {% for y in site.data.publications %}
+  <section class="section pub-year" id="y{{ y.year }}">
+    {% assign groups = "journal,conference" | split: "," %}
+    {% for kind in groups %}
+      {% assign list = y[kind] %}
+      {% assign n = list | size %}
+      {% if n > 0 %}
+      <h2>{{ y.year }} {{ kind | capitalize }}<span>{{ n }}</span></h2>
+      <ol class="pub-list">
+        {% for p in list %}
+        {% assign authors = p.authors %}
+        {% for name in site.data.lab_authors %}
+          {% capture boldname %}<b>{{ name }}</b>{% endcapture %}
+          {% assign authors = authors | replace: name, boldname %}
+        {% endfor %}
+        <li>
+          <p class="pub-title">{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+          <p class="pub-authors">{{ authors }}</p>
+          <p class="pub-venue">{{ p.venue }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>

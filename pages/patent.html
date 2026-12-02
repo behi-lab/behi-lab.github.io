@@ -1,0 +1,24 @@
+---
+layout: default
+title: PATENT
+permalink: /PATENT
+---
+<div class="container">
+  <header class="page-head"><h1>Patent</h1></header>
+  <section class="section">
+    {% assign n = site.data.patents | size %}
+    {% if n > 0 %}
+    <ul class="item-list">
+      {% for p in site.data.patents %}
+      <li>
+        <h3>{{ p.title }}</h3>
+        {% if p.inventors %}<p>{{ p.inventors }}</p>{% endif %}
+        <p>{% if p.status %}{{ p.status }}{% endif %}{% if p.number %} · {{ p.number }}{% endif %}{% if p.date %} · {{ p.date | date: "%Y.%m.%d" }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">To be updated.</p>
+    {% endif %}
+  </section>
+</div>

@@ -1,0 +1,21 @@
+---
+layout: default
+title: CONTACT
+permalink: /CONTACT
+---
+<div class="container">
+  <header class="page-head">
+    <h1>Contact</h1>
+    <p>{{ site.lab_name }}</p>
+  </header>
+  <section class="section">
+    <dl class="contact-grid">
+      <dt>PHONE</dt>
+      <dd><a href="tel:{{ site.contact.phone | remove: ' ' }}">{{ site.contact.phone }}</a></dd>
+      <dt>EMAIL</dt>
+      <dd>{{ site.contact.email | replace: "@", "✉" }}</dd>
+      <dt>LAB</dt>
+      <dd>{% for l in site.contact.address_lines %}{{ l }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+    </dl>
+  </section>
+</div>

@@ -1,0 +1,22 @@
+---
+layout: default
+title: AWARDS
+permalink: /AWARDS
+---
+<div class="container">
+  <header class="page-head"><h1>Awards</h1></header>
+  <section class="section">
+    <div class="award-grid">
+      {% for a in site.data.awards %}
+      <article class="award">
+        {% if a.image %}<figure><img src="{{ a.image | relative_url }}" alt="{{ a.org }} {{ a.title }}" loading="lazy" decoding="async"></figure>{% endif %}
+        {% if a.recipient %}<p class="recipient">{{ a.recipient }}</p>{% endif %}
+        <p>{{ a.org }}</p>
+        <p>{{ a.title }}</p>
+        <p class="date">{{ a.date | date: "%Y년 %-m월 %-d일" }}</p>
+        {% if a.link %}<a class="link" href="{{ a.link }}" rel="noopener">{{ a.link_text | default: "Link" }}</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
