@@ -144,6 +144,8 @@ a { color: inherit; }
 .pat-summary tr.total th, .pat-summary tr.total td { font-weight: 600; border-top: 1px solid var(--text); }
 .pat-note { margin: -6px 0 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }
 .pat-no { color: var(--muted); font-weight: 400; margin-right: 4px; }
+.pat-summary tr.transfer th, .pat-summary tr.transfer td { border-top: 0; padding-top: 14px; }
+.pat-tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 3px; background: #fdf1c7; color: #6b4f00; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 2px; white-space: nowrap; }
 .pat-div { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* Awards */
