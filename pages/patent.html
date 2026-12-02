@@ -15,7 +15,7 @@ permalink: /PATENT
   {% assign alltext = "" %}
   {% for p in site.data.patents %}{% capture alltext %}{{ alltext }}|{{ p.lines | join: "|" }}{% if p.divisional %}|{{ p.divisional | join: "|" }}{% endif %}{% endcapture %}{% endfor %}
   {% assign all = alltext | split: "|" %}
-  {% assign kr_f = 0 %}{% assign kr_r = 0 %}{% assign us_f = 0 %}{% assign us_r = 0 %}{% assign ep_f = 0 %}{% assign ep_r = 0 %}{% assign cn_f = 0 %}{% assign cn_r = 0 %}{% assign jp_f = 0 %}{% assign jp_r = 0 %}{% assign pct = 0 %}
+  {% assign kr_f = 0 %}{% assign kr_r = 0 %}{% assign us_f = 0 %}{% assign us_r = 0 %}{% assign ep_f = 0 %}{% assign ep_r = 0 %}{% assign cn_f = 0 %}{% assign cn_r = 0 %}{% assign jp_f = 0 %}{% assign jp_r = 0 %}{% assign in_f = 0 %}{% assign in_r = 0 %}{% assign pct = 0 %}
   {% for l in all %}
     {% assign c3 = l | slice: 0, 3 %}
     {% if c3 == "PCT" %}{% assign pct = pct | plus: 1 %}{% continue %}{% endif %}
@@ -27,12 +27,13 @@ permalink: /PATENT
       {% when "EP" %}{% assign ep_f = ep_f | plus: 1 %}{% unless appl %}{% assign ep_r = ep_r | plus: 1 %}{% endunless %}
       {% when "CN" %}{% assign cn_f = cn_f | plus: 1 %}{% unless appl %}{% assign cn_r = cn_r | plus: 1 %}{% endunless %}
       {% when "JP" %}{% assign jp_f = jp_f | plus: 1 %}{% unless appl %}{% assign jp_r = jp_r | plus: 1 %}{% endunless %}
+      {% when "IN" %}{% assign in_f = in_f | plus: 1 %}{% unless appl %}{% assign in_r = in_r | plus: 1 %}{% endunless %}
     {% endcase %}
   {% endfor %}
   {% assign divtext = "" %}
   {% for p in site.data.patents %}{% if p.divisional %}{% capture divtext %}{{ divtext }}|{{ p.divisional | join: "|" }}{% endcapture %}{% endif %}{% endfor %}
   {% assign divs = divtext | split: "|" %}
-  {% assign dkr_f = 0 %}{% assign dkr_r = 0 %}{% assign dus_f = 0 %}{% assign dus_r = 0 %}{% assign dep_f = 0 %}{% assign dep_r = 0 %}{% assign dcn_f = 0 %}{% assign dcn_r = 0 %}{% assign djp_f = 0 %}{% assign djp_r = 0 %}{% assign dpct = 0 %}
+  {% assign dkr_f = 0 %}{% assign dkr_r = 0 %}{% assign dus_f = 0 %}{% assign dus_r = 0 %}{% assign dep_f = 0 %}{% assign dep_r = 0 %}{% assign dcn_f = 0 %}{% assign dcn_r = 0 %}{% assign djp_f = 0 %}{% assign djp_r = 0 %}{% assign din_f = 0 %}{% assign din_r = 0 %}{% assign dpct = 0 %}
   {% for l in divs %}
     {% assign c3 = l | slice: 0, 3 %}
     {% if c3 == "PCT" %}{% assign dpct = dpct | plus: 1 %}{% continue %}{% endif %}
@@ -44,12 +45,13 @@ permalink: /PATENT
       {% when "EP" %}{% assign dep_f = dep_f | plus: 1 %}{% unless appl %}{% assign dep_r = dep_r | plus: 1 %}{% endunless %}
       {% when "CN" %}{% assign dcn_f = dcn_f | plus: 1 %}{% unless appl %}{% assign dcn_r = dcn_r | plus: 1 %}{% endunless %}
       {% when "JP" %}{% assign djp_f = djp_f | plus: 1 %}{% unless appl %}{% assign djp_r = djp_r | plus: 1 %}{% endunless %}
+      {% when "IN" %}{% assign din_f = din_f | plus: 1 %}{% unless appl %}{% assign din_r = din_r | plus: 1 %}{% endunless %}
     {% endcase %}
   {% endfor %}
-  {% assign tot_f = kr_f | plus: pct | plus: us_f | plus: ep_f | plus: cn_f | plus: jp_f %}
-  {% assign tot_r = kr_r | plus: us_r | plus: ep_r | plus: cn_r | plus: jp_r %}
-  {% assign dtot_f = dkr_f | plus: dpct | plus: dus_f | plus: dep_f | plus: dcn_f | plus: djp_f %}
-  {% assign dtot_r = dkr_r | plus: dus_r | plus: dep_r | plus: dcn_r | plus: djp_r %}
+  {% assign tot_f = kr_f | plus: pct | plus: us_f | plus: ep_f | plus: cn_f | plus: jp_f | plus: in_f %}
+  {% assign tot_r = kr_r | plus: us_r | plus: ep_r | plus: cn_r | plus: jp_r | plus: in_r %}
+  {% assign dtot_f = dkr_f | plus: dpct | plus: dus_f | plus: dep_f | plus: dcn_f | plus: djp_f | plus: din_f %}
+  {% assign dtot_r = dkr_r | plus: dus_r | plus: dep_r | plus: dcn_r | plus: djp_r | plus: din_r %}
   {% comment %} Technology transfer: KR applications of transferred patents, divisionals included. {% endcomment %}
   {% assign tr_o = 0 %}{% assign tr_d = 0 %}
   {% for p in site.data.patents %}{% if p.transferred %}
@@ -64,11 +66,13 @@ permalink: /PATENT
   {% if dep_f > 0 %}{% capture note_f %}{{ note_f }}, EP {{ dep_f }}{% endcapture %}{% endif %}
   {% if dcn_f > 0 %}{% capture note_f %}{{ note_f }}, CN {{ dcn_f }}{% endcapture %}{% endif %}
   {% if djp_f > 0 %}{% capture note_f %}{{ note_f }}, JP {{ djp_f }}{% endcapture %}{% endif %}
+  {% if din_f > 0 %}{% capture note_f %}{{ note_f }}, IN {{ din_f }}{% endcapture %}{% endif %}
   {% if dkr_r > 0 %}{% capture note_r %}{{ note_r }}, KR {{ dkr_r }}{% endcapture %}{% endif %}
   {% if dus_r > 0 %}{% capture note_r %}{{ note_r }}, US {{ dus_r }}{% endcapture %}{% endif %}
   {% if dep_r > 0 %}{% capture note_r %}{{ note_r }}, EP {{ dep_r }}{% endcapture %}{% endif %}
   {% if dcn_r > 0 %}{% capture note_r %}{{ note_r }}, CN {{ dcn_r }}{% endcapture %}{% endif %}
   {% if djp_r > 0 %}{% capture note_r %}{{ note_r }}, JP {{ djp_r }}{% endcapture %}{% endif %}
+  {% if din_r > 0 %}{% capture note_r %}{{ note_r }}, IN {{ din_r }}{% endcapture %}{% endif %}
   <details class="pat-summary">
     <summary>Summary</summary>
     <table>
@@ -80,6 +84,7 @@ permalink: /PATENT
         {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td><span class="n">{{ ep_f }}{% if dep_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ ep_r }}{% if dep_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         {% if cn_f > 0 %}<tr><th>China (CN)</th><td><span class="n">{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td><span class="n">{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if in_f > 0 %}<tr><th>India (IN)</th><td><span class="n">{{ in_f }}{% if din_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ in_r }}{% if din_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         <tr class="total"><th>Total</th><td><span class="n">{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>
         {% if tr_t > 0 %}<tr class="transfer"><th>Technology transfer</th><td><span class="n">{{ tr_t }}{% if tr_d > 0 %}<sup>***</sup>{% endif %}</span></td><td></td></tr>{% endif %}
       </tbody>
