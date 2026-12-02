@@ -10,7 +10,7 @@ permalink: /ALUMNI
     <h2>{{ g.group }}</h2>
     <ul class="people-list cols">
       {% for p in g.people %}
-      <li><span class="name">{{ p.name }}</span>{% if p.degree or p.field or p.next %}<span class="role">{{ p.degree }}</span><span class="field">{{ p.field }}</span>{% if p.next %}<span class="next">→ {{ p.next }}</span>{% endif %}{% endif %}</li>
+      <li><span class="name">{{ p.name }}</span>{% if p.degree or p.field %}<span class="role">{{ p.degree }}{% if p.degree and p.field %}, {% endif %}{{ p.field }}</span>{% endif %}{% if p.next %}<span class="next">→ {{ p.next }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
   </section>
