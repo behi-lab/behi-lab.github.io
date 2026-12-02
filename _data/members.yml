@@ -20,10 +20,10 @@
       degree: MS, Researcher
     - name: Yoojin Lee
       degree: BA, Researcher
-    - name: Seoyoun Park
-      degree: MS, Researcher
     - name: Hyeonji Ha
       degree: MS, Researcher
+    - name: Yujin Oh
+      degree: BS, Researcher
 
 - group: Radiographer
   people:
@@ -39,4 +39,6 @@
 - group: Administrator
   people:
     - name: Yeyoung Choi
+      degree: Administrator
+    - name: Hwaeun Lee
       degree: Administrator
