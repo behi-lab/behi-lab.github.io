@@ -131,6 +131,7 @@ a { color: inherit; }
 .pub-authors b { color: var(--text); font-weight: 600; }
 .pub-venue { margin: 2px 0 0; font-size: 14px; }
 .pub-legend { font-size: 13px; color: var(--muted); }
+.pat-nums { margin: 0; font-size: 14px; }
 
 /* Awards */
 .award-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 32px; }
