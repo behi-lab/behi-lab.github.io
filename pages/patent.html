@@ -81,7 +81,7 @@ permalink: /PATENT
         {% if cn_f > 0 %}<tr><th>China (CN)</th><td><span class="n">{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td><span class="n">{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         <tr class="total"><th>Total</th><td><span class="n">{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>
-        {% if tr_t > 0 %}<tr class="transfer"><th>Technology transfer</th><td colspan="2"><span class="n">{{ tr_t }}{% if tr_d > 0 %}<sup>***</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if tr_t > 0 %}<tr class="transfer"><th>Technology transfer</th><td><span class="n">{{ tr_t }}{% if tr_d > 0 %}<sup>***</sup>{% endif %}</span></td><td></td></tr>{% endif %}
       </tbody>
     </table>
     {% if dtot_f > 0 or dtot_r > 0 or tr_d > 0 %}
