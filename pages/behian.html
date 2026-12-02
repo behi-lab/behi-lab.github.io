@@ -10,7 +10,7 @@ permalink: /BEHIAN
     <h2>{{ g.group }}</h2>
     <ul class="people-list">
       {% for p in g.people %}
-      <li><span class="name">{{ p.name }}</span>{% if p.degree %}<span class="role">{{ p.degree }}</span>{% endif %}</li>
+      <li><span class="name">{{ p.name }}</span>{% if p.degree or p.field %}<span class="role">{{ p.degree }}{% if p.degree and p.field %}, {% endif %}{{ p.field }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
   </section>
