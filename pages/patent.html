@@ -5,20 +5,38 @@ permalink: /PATENT
 ---
 <div class="container">
   <header class="page-head"><h1>Patent</h1></header>
-  <section class="section">
-    {% assign n = site.data.patents | size %}
-    {% if n > 0 %}
-    <ul class="item-list">
-      {% for p in site.data.patents %}
+  {% assign nreg = 0 %}{% assign npen = 0 %}
+  {% for p in site.data.patents %}{% if p.registered %}{% assign nreg = nreg | plus: 1 %}{% else %}{% assign npen = npen | plus: 1 %}{% endif %}{% endfor %}
+  {% assign total = nreg | plus: npen %}
+  {% if total > 0 %}
+  <nav class="year-nav" aria-label="Sections"><a href="#registered">Registered</a><a href="#pending">Pending</a></nav>
+  <section class="section pub-year" id="registered">
+    <h2>Registered<span>{{ nreg }}</span></h2>
+    <ol class="pub-list">
+      {% for p in site.data.patents %}{% if p.registered %}
       <li>
-        <h3>{{ p.title }}</h3>
-        {% if p.inventors %}<p>{{ p.inventors }}</p>{% endif %}
-        <p>{% if p.status %}{{ p.status }}{% endif %}{% if p.number %} · {{ p.number }}{% endif %}{% if p.date %} · {{ p.date | date: "%Y.%m.%d" }}{% endif %}</p>
+        <p class="pub-title">{{ p.title }}</p>
+        <p class="pat-nums">{{ p.numbers | join: " · " }}</p>
+        <p class="pub-authors">{{ p.registered | date: "%Y.%m.%d" }}{% if p.pending %} · {{ p.pending | join: " · " }}{% endif %}{% if p.pct %} · {{ p.pct }}{% endif %}</p>
       </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p class="empty">To be updated.</p>
-    {% endif %}
+      {% endif %}{% endfor %}
+    </ol>
   </section>
+  {% if npen > 0 %}
+  <section class="section pub-year" id="pending">
+    <h2>Pending<span>{{ npen }}</span></h2>
+    <ol class="pub-list">
+      {% for p in site.data.patents %}{% unless p.registered %}
+      <li>
+        <p class="pub-title">{{ p.title }}</p>
+        <p class="pat-nums">{{ p.numbers | join: " · " }}</p>
+        <p class="pub-authors">Filed {{ p.filed | date: "%Y.%m.%d" }}{% if p.pending %} · {{ p.pending | join: " · " }}{% endif %}{% if p.pct %} · {{ p.pct }}{% endif %}</p>
+      </li>
+      {% endunless %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% else %}
+  <section class="section"><p class="empty">To be updated.</p></section>
+  {% endif %}
 </div>
