@@ -50,6 +50,13 @@ permalink: /PATENT
   {% assign tot_r = kr_r | plus: us_r | plus: ep_r | plus: cn_r | plus: jp_r %}
   {% assign dtot_f = dkr_f | plus: dpct | plus: dus_f | plus: dep_f | plus: dcn_f | plus: djp_f %}
   {% assign dtot_r = dkr_r | plus: dus_r | plus: dep_r | plus: dcn_r | plus: djp_r %}
+  {% comment %} Technology transfer: KR applications of transferred patents, divisionals included. {% endcomment %}
+  {% assign tr_o = 0 %}{% assign tr_d = 0 %}
+  {% for p in site.data.patents %}{% if p.transferred %}
+    {% for l in p.lines %}{% assign c7 = l | slice: 0, 7 %}{% if c7 == "KR Appl" %}{% assign tr_o = tr_o | plus: 1 %}{% endif %}{% endfor %}
+    {% for l in p.divisional %}{% assign c7 = l | slice: 0, 7 %}{% if c7 == "KR Appl" %}{% assign tr_d = tr_d | plus: 1 %}{% endif %}{% endfor %}
+  {% endif %}{% endfor %}
+  {% assign tr_t = tr_o | plus: tr_d %}
   {% assign note_f = "" %}{% assign note_r = "" %}
   {% if dkr_f > 0 %}{% capture note_f %}{{ note_f }}, KR {{ dkr_f }}{% endcapture %}{% endif %}
   {% if dpct > 0 %}{% capture note_f %}{{ note_f }}, PCT {{ dpct }}{% endcapture %}{% endif %}
@@ -74,10 +81,11 @@ permalink: /PATENT
         {% if cn_f > 0 %}<tr><th>China (CN)</th><td><span class="n">{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td><span class="n">{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
         <tr class="total"><th>Total</th><td><span class="n">{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>
+        {% if tr_t > 0 %}<tr class="transfer"><th>Technology transfer</th><td colspan="2"><span class="n">{{ tr_t }}{% if tr_d > 0 %}<sup>***</sup>{% endif %}</span></td></tr>{% endif %}
       </tbody>
     </table>
-    {% if dtot_f > 0 or dtot_r > 0 %}
-    <p class="pat-note">{% if dtot_f > 0 %}* Includes {{ dtot_f }} divisional filings ({{ note_f | remove_first: ", " }}){% endif %}{% if dtot_r > 0 %}<br>** Includes {{ dtot_r }} divisional registrations ({{ note_r | remove_first: ", " }}){% endif %}</p>
+    {% if dtot_f > 0 or dtot_r > 0 or tr_d > 0 %}
+    <p class="pat-note">{% if dtot_f > 0 %}* Includes {{ dtot_f }} divisional filings ({{ note_f | remove_first: ", " }}){% endif %}{% if dtot_r > 0 %}<br>** Includes {{ dtot_r }} divisional registrations ({{ note_r | remove_first: ", " }}){% endif %}{% if tr_d > 0 %}<br>*** Includes {{ tr_d }} divisional applications{% endif %}</p>
     {% endif %}
   </details>
   <section class="section">
@@ -85,7 +93,7 @@ permalink: /PATENT
       {% for p in site.data.patents %}
       <li>
         {% assign no = total | minus: forloop.index0 %}
-        <p class="pub-title"><span class="pat-no">{{ no }}.</span> {{ p.title }}</p>
+        <p class="pub-title"><span class="pat-no">{{ no }}.</span> {{ p.title }}{% if p.transferred %} <span class="pat-tag">Transferred</span>{% endif %}</p>
         <ul class="pat-lines">{% for l in p.lines %}<li>{{ l }}</li>{% endfor %}</ul>
         {% if p.divisional %}<p class="pat-div">Divisional</p>
         <ul class="pat-lines">{% for l in p.divisional %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
