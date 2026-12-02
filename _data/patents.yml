@@ -1,11 +1,270 @@
 # PATENT page: /PATENT
-# The menu item appears automatically once this list has at least one entry.
-# Delete the [] line below and add entries like this:
-#
-# - title: "Method and apparatus for ..."
-#   inventors: "Jihoon Kweon, ..."
-#   number: "10-2024-0000000"
-#   date: 2024-01-01
-#   status: Registered   # or Filed
+# One entry per patent family. Divisional and continuation filings go under the same entry.
+# registered: KR registration date. Leave it out while the patent is still pending.
+# numbers: registration numbers (or the application number while pending).
+# pending: applications in other countries that are not registered yet.
+# Order: registered patents newest first, then pending applications newest first.
 
-[]
+- title: "중이염 진단 방법 및 장치"
+  filed: 2023-01-06
+  registered: 2025-11-21
+  numbers: ["KR 10-2891223"]
+  pct: "PCT/KR2023/007254"
+
+- title: "보청기 삽입용 포셉"
+  filed: 2020-04-07
+  registered: 2025-10-22
+  numbers: ["KR 10-2877156"]
+
+- title: "가이드와이어 팁의 형상 결정 방법 및 장치"
+  filed: 2022-08-10
+  registered: 2025-05-07
+  numbers: ["KR 10-2806460"]
+
+- title: "가이드와이어 팁의 형상 결정 방법 및 장치"
+  filed: 2022-06-29
+  registered: 2025-05-07
+  numbers: ["KR 10-2806459"]
+
+- title: "신경망을 이용한 심전도신호 분석방법 및 이를 위한 심전도신호 분석장치"
+  filed: 2022-09-07
+  registered: 2024-12-18
+  numbers: ["KR 10-2745594"]
+
+- title: "중이염 고막 영상에 기계 학습 모델을 이용하여 정상 고막 영상을 생성하기 위한 고막 영상 처리 장치 및 방법"
+  filed: 2021-08-26
+  registered: 2024-12-16
+  numbers: ["KR 10-2744753"]
+  pending: ["US Appl. 18/681,973"]
+  pct: "PCT/KR2021/018349"
+
+- title: "생체 신호 처리 장치 및 방법"
+  filed: 2021-10-29
+  registered: 2024-09-02
+  numbers: ["KR 10-2703835"]
+  pct: "PCT/KR2021/018400"
+
+- title: "혈관 내 칼슘화된 부위의 탐지를 위한 의료 영상 분석 장치 및 방법"
+  filed: 2022-02-07
+  registered: 2024-07-26
+  numbers: ["KR 10-2690206"]
+
+- title: "연속 체온 모니터링을 위한 장치 및 방법"
+  filed: 2021-07-23
+  registered: 2023-10-16
+  numbers: ["KR 10-2591282"]
+
+- title: "3차원 혈관 구조를 생성하는 방법 및 장치"
+  filed: 2022-07-04
+  registered: 2023-06-08
+  numbers: ["KR 10-2542972"]
+
+- title: "복수의 예측 결과를 활용한 혈관 영상 추출 방법 및 장치"
+  filed: 2020-11-30
+  registered: 2023-04-10
+  numbers: ["KR 10-2521660"]
+  pending: ["US Appl. 18/202,369"]
+  pct: "PCT/KR2021/014303"
+
+- title: "심혈관 이미지의 3차원 재구성을 위한 CIP 자동 검출 방법 및 시스템"
+  filed: 2022-05-17
+  registered: 2023-02-22
+  numbers: ["KR 10-2503882"]
+  pct: "PCT/KR2023/006641"
+
+- title: "병변 결정 방법 및 장치"
+  filed: 2022-03-31
+  registered: 2022-12-16
+  numbers: ["KR 10-2479645", "US 12,518,384", "JP 7748144"]
+  pending: ["EP Appl. 23781236.7"]
+  pct: "PCT/KR2023/003831"
+
+- title: "압력 센서가 내장된 구획압 측정 장치"
+  filed: 2020-12-07
+  registered: 2022-09-19
+  numbers: ["KR 10-2446056"]
+
+- title: "혈관 분할에 기초하여 혈관 영상을 처리하는 방법 및 장치"
+  filed: 2021-07-01
+  registered: 2022-07-22
+  numbers: ["KR 10-2425857", "US 12,211,250", "JP 7479080"]
+  pending: ["KR Appl. 10-2022-0011553", "US Appl. 18/952,784", "EP Appl. 21935454.5"]
+  pct: "PCT/KR2021/018497"
+
+- title: "시술도구 제어 장치 및 방법"
+  filed: 2020-03-06
+  registered: 2022-05-24
+  numbers: ["KR 10-2402850"]
+
+- title: "사용자 입력에 기초하여 혈관 영상을 처리하는 방법 및 장치"
+  filed: 2020-06-02
+  registered: 2022-05-13
+  numbers: ["KR 10-2399510", "US 11,741,574", "US 12,175,631", "JP 7427294", "JP 7623746"]
+  pending: ["EP Appl. 21817423.3"]
+  pct: "PCT/KR2021/005374"
+
+- title: "자동으로 혈관 영상을 처리하는 방법 및 장치"
+  filed: 2020-06-02
+  registered: 2022-05-03
+  numbers: ["KR 10-2395873", "KR 10-2562317", "US 12,039,729", "JP 7427293"]
+  pending: ["EP Appl. 21818078.4"]
+  pct: "PCT/KR2021/001538"
+
+- title: "혈관 영상에 기초한 주요 혈관 영역 추출 방법 및 장치"
+  filed: 2020-02-10
+  registered: 2022-03-14
+  numbers: ["KR 10-2375775", "KR 10-2483198", "US 11,610,309", "US 11,756,195", "EP 4104765", "CN 115426953", "JP 7362167"]
+  pct: "PCT/KR2021/001535"
+
+- title: "혈관 영상으로부터 혈관 영역 및 의료도구 선단부 영역을 구분하여 추출하는 방법 및 장치"
+  filed: 2020-02-10
+  registered: 2022-03-14
+  numbers: ["KR 10-2375776", "KR 10-2418439"]
+
+- title: "혈관 내 의료 도구 삽입 장치를 위한 가이드 데이터 제공 방법 및 장치"
+  filed: 2020-02-10
+  registered: 2022-01-24
+  numbers: ["KR 10-2356341"]
+  pct: "PCT/KR2021/001537"
+
+- title: "고막에 삽입 가능한 환기 튜브"
+  filed: 2019-11-07
+  registered: 2021-11-25
+  numbers: ["KR 10-2332714"]
+
+- title: "회전 구동에 의해 수신부를 삽입하는 보청기 장치"
+  filed: 2020-05-11
+  registered: 2021-10-14
+  numbers: ["KR 10-2314978"]
+
+- title: "구조화된 혈관 분지 정보에 기초한 의료 시술 히스토리 검색 방법"
+  filed: 2019-11-12
+  registered: 2021-10-01
+  numbers: ["KR 10-2310740"]
+  pct: "PCT/KR2020/015023"
+
+- title: "가이드와이어 검출 방법 및 장치"
+  filed: 2021-05-25
+  registered: 2021-09-17
+  numbers: ["KR 10-2305965", "US 11,642,180"]
+  pending: ["EP Appl. 22174873.4"]
+
+- title: "의료 도구 제어 장치의 동작을 결정하기 위한 기계 학습 모델을 트레이닝하는 방법 및 장치"
+  filed: 2020-02-10
+  registered: 2021-09-01
+  numbers: ["KR 10-2299530", "US 11,737,839"]
+  pending: ["EP Appl. 20919143.6"]
+  pct: "PCT/KR2020/007641"
+
+- title: "가이드와이어 이동 장치의 제어 방법 및 장치"
+  filed: 2019-11-12
+  registered: 2021-08-26
+  numbers: ["KR 10-2296478"]
+  pct: "PCT/KR2020/015032"
+
+- title: "가이드와이어의 회전 제어 장치 및 방법"
+  filed: 2019-04-30
+  registered: 2021-05-03
+  numbers: ["KR 10-2249644"]
+
+- title: "가이드와이어의 내비게이션 장치 및 방법"
+  filed: 2019-05-07
+  registered: 2021-04-14
+  numbers: ["KR 10-2242127"]
+
+- title: "가이드와이어 접촉상태 추정 장치 및 방법"
+  filed: 2019-05-23
+  registered: 2021-04-06
+  numbers: ["KR 10-2238991"]
+
+- title: "가이드와이어의 진행 경로 평가 장치 및 방법"
+  filed: 2019-04-30
+  registered: 2021-03-30
+  numbers: ["KR 10-2235892", "US 12,138,401", "CN 113710190"]
+  pct: "PCT/KR2020/004495"
+
+- title: "원격제어 마스터 장치"
+  filed: 2019-04-25
+  registered: 2021-03-03
+  numbers: ["KR 10-2225106"]
+
+- title: "초음파 유화 흡입술용 관류 슬리브"
+  filed: 2017-01-23
+  registered: 2019-01-30
+  numbers: ["KR 10-1945992"]
+  pct: "PCT/KR2018/000715"
+
+- title: "딥러닝을 이용한 혈관내 초음파 영상에서의 혈관내외경 자동 분할 방법 및 장치"
+  filed: 2017-03-24
+  registered: 2019-01-03
+  numbers: ["KR 10-1937018"]
+
+- title: "난류 운동 에너지 획득 장치 및 그 방법"
+  filed: 2015-09-01
+  registered: 2016-08-17
+  numbers: ["KR 10-1650486"]
+
+- title: "혈관의 유동 해석 방법"
+  filed: 2015-02-04
+  registered: 2015-04-13
+  numbers: ["KR 10-1513232"]
+
+- title: "다중 혈관조영 영상 기반 중심선 높이 추정을 이용한 관상동맥 압력 보정 방법 및 장치"
+  filed: 2026-06-17
+  numbers: ["KR 10-2026-0110304"]
+
+- title: "다중 프레임 정합을 이용한 혈관조영 영상의 혈관 직경 추정 방법"
+  filed: 2026-05-28
+  numbers: ["KR 10-2026-0096924"]
+
+- title: "혈관조영 영상의 다중 프레임을 이용한 혈관 길이 추정 방법"
+  filed: 2026-05-28
+  numbers: ["KR 10-2026-0096776"]
+
+- title: "혈관조영 영상을 이용한 혈관내영상 대응 혈관 직경 추정 방법"
+  filed: 2026-05-20
+  numbers: ["KR 10-2026-0091165"]
+
+- title: "사용자 입력 자동 검증 기반 혈관영상 내 분석영역 설정 방법 및 장치"
+  filed: 2026-05-13
+  numbers: ["KR 10-2026-0086221"]
+
+- title: "다중 프레임 정합을 이용한 기준 프레임 기반 관상동맥 병변 평가 및 시각화하기 위한 방법 및 전자 장치"
+  filed: 2026-05-07
+  numbers: ["KR 10-2026-0082559"]
+
+- title: "혈관 조영술 기반의 스텐트 확장을 평가하기 위한 방법 및 전자 장치"
+  filed: 2026-03-10
+  numbers: ["KR 10-2026-0043167"]
+
+- title: "전개형 연속체 로봇"
+  filed: 2025-12-30
+  numbers: ["KR 10-2025-0214670"]
+
+- title: "확장형 연속체 로봇"
+  filed: 2025-12-30
+  numbers: ["KR 10-2025-0214669"]
+
+- title: "대동맥 Annulus의 자동화된 측정 방법"
+  filed: 2025-12-29
+  numbers: ["KR 10-2025-0212914"]
+
+- title: "병변 영역 결정 장치 및 방법"
+  filed: 2025-12-26
+  numbers: ["KR 10-2025-0211074"]
+
+- title: "중재 시술 기구의 혈관 내 위치 추정 장치 및 방법"
+  filed: 2025-12-22
+  numbers: ["KR 10-2025-0206028"]
+
+- title: "특징점 결정 방법 및 이를 수행하는 전자 장치"
+  filed: 2025-02-14
+  numbers: ["KR 10-2025-0019567"]
+
+- title: "이미지 공통점 결정 방법 및 이를 수행하는 전자 장치"
+  filed: 2025-02-13
+  numbers: ["KR 10-2025-0018573"]
+
+- title: "가이드와이어의 속도 제어 장치 및 방법"
+  filed: 2019-05-23
+  numbers: ["KR 10-2019-0060711"]
