@@ -1,4 +1,4 @@
-/* BEHI Lab site styles. No web fonts, no JavaScript. */
+/* BEHI Lab site styles. One font family (Pretendard, self-hosted in assets/fonts), weights 400 and 600, no JavaScript. */
 
 :root {
   --navy: #11152a;
@@ -8,7 +8,7 @@
   --line: #e3e5ea;
   --bg-soft: #f6f7f9;
   --maxw: 1080px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +32,7 @@ a { color: inherit; }
 /* Header */
 .site-header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 10; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { color: #fff; text-decoration: none; font-size: 20px; letter-spacing: 0.32em; font-weight: 300; }
+.brand { color: #fff; text-decoration: none; font-size: 20px; letter-spacing: 0.32em; font-weight: 400; }
 .brand span { color: var(--gold); letter-spacing: 0.02em; font-weight: 400; }
 
 .menu, .submenu { list-style: none; margin: 0; padding: 0; }
@@ -80,7 +80,7 @@ a { color: inherit; }
 
 /* Page heading */
 .page-head { padding: 64px 0 28px; }
-.page-head h1 { margin: 0; font-size: 30px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; }
+.page-head h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .page-head h1::after { content: ""; display: block; width: 40px; height: 2px; background: var(--text); margin-top: 16px; }
 .page-head p { color: var(--muted); margin: 14px 0 0; }
 .section { padding-bottom: 56px; }
@@ -93,15 +93,21 @@ a { color: inherit; }
 .home main { display: flex; align-items: center; }
 .hero { text-align: center; padding: 48px 24px 72px; width: 100%; }
 .hero img { width: min(340px, 70vw); margin: 0 auto 28px; }
-.hero h1 { font-size: clamp(22px, 3.4vw, 34px); font-weight: 300; letter-spacing: 0.08em; line-height: 1.35; margin: 0 0 14px; }
+.hero h1 { font-size: clamp(22px, 3.4vw, 34px); font-weight: 400; letter-spacing: 0.04em; line-height: 1.35; margin: 0 0 14px; }
 .hero p { margin: 0; color: var(--muted); letter-spacing: 0.06em; font-size: clamp(13px, 1.6vw, 15px); }
 
-/* People */
+/* People: one line per person (BEHIAN) */
+.people-list { list-style: none; margin: 0; padding: 0; }
+.people-list li { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 7px 0; }
+.people-list .name { font-weight: 600; min-width: 200px; }
+.people-list .role { color: var(--muted); }
+
+/* People: cards (ALUMNI, COLLABORATOR) */
 .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .person { border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; }
 .person h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
 .person p { margin: 0; color: var(--muted); font-size: 14px; }
-.person .email { color: var(--text); margin-top: 8px; font-size: 13.5px; word-break: break-all; }
+.person .url { color: var(--text); margin-top: 8px; font-size: 13.5px; word-break: break-all; }
 .person .next { margin-top: 8px; color: var(--text); font-size: 13.5px; }
 .person a { text-decoration: none; border-bottom: 1px solid var(--line); }
 .person a:hover { border-color: var(--text); }
@@ -120,7 +126,7 @@ a { color: inherit; }
 .pub-title a:hover { border-color: var(--text); }
 .pub-authors { margin: 0; font-size: 14px; color: var(--muted); }
 .pub-authors b { color: var(--text); font-weight: 600; }
-.pub-venue { margin: 2px 0 0; font-size: 14px; font-style: italic; }
+.pub-venue { margin: 2px 0 0; font-size: 14px; }
 .pub-legend { font-size: 13px; color: var(--muted); }
 
 /* Awards */
