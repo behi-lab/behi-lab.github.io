@@ -8,16 +8,11 @@ permalink: /ALUMNI
   {% for g in site.data.alumni %}
   <section class="section">
     <h2>{{ g.group }}</h2>
-    <div class="people-grid">
+    <ul class="people-list cols">
       {% for p in g.people %}
-      <article class="person">
-        <h3>{{ p.name }}</h3>
-        {% if p.degree %}<p>{{ p.degree }}</p>{% endif %}
-        {% if p.field %}<p>{{ p.field }}</p>{% endif %}
-        {% if p.next %}<p class="next">→ {{ p.next }}</p>{% endif %}
-      </article>
+      <li><span class="name">{{ p.name }}</span>{% if p.degree or p.field or p.next %}<span class="role">{{ p.degree }}</span><span class="field">{{ p.field }}</span>{% if p.next %}<span class="next">→ {{ p.next }}</span>{% endif %}{% endif %}</li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endfor %}
 </div>
