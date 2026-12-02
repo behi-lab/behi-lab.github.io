@@ -9,36 +9,30 @@
 - group: Engineer
   people:
     - name: Keunwoo Park
-      degree: BS, Researcher
+      degree: BS
     - name: Beomsu Kim
-      degree: BS, Researcher
+      degree: BS
     - name: Hyojin Ko
-      degree: MS, Researcher
+      degree: MS
     - name: Changwan Kang
-      degree: MS, Researcher
+      degree: MS
     - name: Minjee Koo
-      degree: MS, Researcher
+      degree: MS
     - name: Yoojin Lee
-      degree: BA, Researcher
+      degree: BA
     - name: Hyeonji Ha
-      degree: MS, Researcher
+      degree: MS
     - name: Yujin Oh
-      degree: BS, Researcher
+      degree: BS
 
 - group: Radiographer
   people:
     - name: Wanyeong Kim
-      degree: Radiographer
     - name: Kahee Jang
-      degree: Radiographer
     - name: Yumi Choi
-      degree: Radiographer
     - name: Jihyun Yoon
-      degree: Radiographer
 
 - group: Administrator
   people:
     - name: Yeyoung Choi
-      degree: Administrator
     - name: Hwaeun Lee
-      degree: Administrator

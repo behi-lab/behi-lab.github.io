@@ -35,6 +35,10 @@
       authors: "Beomsu Kim✝, Jihoon Kweon, Jung-Min Ahn, Yoojin Lee, Yeonghun Jo, Jeonghwan Jeon, Do-Yoon Kang, Duk-Woo Park, Seung-Jung Park, Young-Hak Kim"
       venue: "TCT 2026"
       link: "https://doi.org/10.1016/j.jacc.2026.09.1170"
+    - title: "Uncertainty-Aware Meta-Learning for Robust Stent Segmentation via Selective Ensemble"
+      authors: "Hyojin Ko✝, Jihoon Kweon, Jung-Min Ahn, Young-Hak Kim"
+      venue: "CinC 2026"
+      link: "https://cinc.org/2026/Program/accepted/133.html"
 
 - year: 2025
   journal:
@@ -240,7 +244,7 @@
   conference:
     - title: "Major vessel segmentation on x-ray coronary angiography using deep networks with a novel penalty loss function"
       authors: "Su Yang✝, Jihoon Kweon*, Young-Hak Kim"
-      venue: "International Conference on Medical Imaging with Deep Learning (MIDL) 2019"
+      venue: "MIDL 2019"
     - title: "A fully automated classification and segmentation of X-ray coronary angiography using deep learning approach"
       authors: "Su Yang✝, Jihoon Kweon, Young-Hak Kim, Jae-Hyung Roh, Do-Yoon Kang, Pil Hyung Lee, Jung-Min Ahn, Duk-Woo Park, Seung-Whan Lee, Seong-Wook Park, Seung-Jung Park"
       venue: "TCT 2019"
