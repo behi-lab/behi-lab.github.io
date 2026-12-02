@@ -136,11 +136,11 @@ a { color: inherit; }
 .pat-summary { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 6px; padding: 0 18px; max-width: 520px; }
 .pat-summary summary { cursor: pointer; padding: 12px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .pat-summary table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 14px; }
-.pat-summary th, .pat-summary td { padding: 7px 0; border-top: 1px solid var(--line); text-align: right; }
+.pat-summary th, .pat-summary td { padding: 7px 0; border-top: 1px solid var(--line); text-align: center; }
 .pat-summary th:first-child { text-align: left; font-weight: 400; }
 .pat-summary thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 400; }
-.pat-summary td { position: relative; padding-right: 16px; }
-.pat-summary sup { position: absolute; right: 0; top: 7px; font-size: 10px; color: var(--muted); }
+.pat-summary .n { position: relative; }
+.pat-summary sup { position: absolute; left: 100%; top: -4px; margin-left: 1px; font-size: 10px; color: var(--muted); }
 .pat-summary tr.total th, .pat-summary tr.total td { font-weight: 600; border-top: 1px solid var(--text); }
 .pat-note { margin: -6px 0 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }
 .pat-no { color: var(--muted); font-weight: 400; margin-right: 4px; }
