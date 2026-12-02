@@ -29,25 +29,63 @@ permalink: /PATENT
       {% when "JP" %}{% assign jp_f = jp_f | plus: 1 %}{% unless appl %}{% assign jp_r = jp_r | plus: 1 %}{% endunless %}
     {% endcase %}
   {% endfor %}
+  {% assign divtext = "" %}
+  {% for p in site.data.patents %}{% if p.divisional %}{% capture divtext %}{{ divtext }}|{{ p.divisional | join: "|" }}{% endcapture %}{% endif %}{% endfor %}
+  {% assign divs = divtext | split: "|" %}
+  {% assign dkr_f = 0 %}{% assign dkr_r = 0 %}{% assign dus_f = 0 %}{% assign dus_r = 0 %}{% assign dep_f = 0 %}{% assign dep_r = 0 %}{% assign dcn_f = 0 %}{% assign dcn_r = 0 %}{% assign djp_f = 0 %}{% assign djp_r = 0 %}{% assign dpct = 0 %}
+  {% for l in divs %}
+    {% assign c3 = l | slice: 0, 3 %}
+    {% if c3 == "PCT" %}{% assign dpct = dpct | plus: 1 %}{% continue %}{% endif %}
+    {% assign c2 = l | slice: 0, 2 %}
+    {% if l contains "Appl." %}{% assign appl = true %}{% else %}{% assign appl = false %}{% endif %}
+    {% case c2 %}
+      {% when "KR" %}{% if appl %}{% assign dkr_f = dkr_f | plus: 1 %}{% else %}{% assign dkr_r = dkr_r | plus: 1 %}{% endif %}
+      {% when "US" %}{% assign dus_f = dus_f | plus: 1 %}{% unless appl %}{% assign dus_r = dus_r | plus: 1 %}{% endunless %}
+      {% when "EP" %}{% assign dep_f = dep_f | plus: 1 %}{% unless appl %}{% assign dep_r = dep_r | plus: 1 %}{% endunless %}
+      {% when "CN" %}{% assign dcn_f = dcn_f | plus: 1 %}{% unless appl %}{% assign dcn_r = dcn_r | plus: 1 %}{% endunless %}
+      {% when "JP" %}{% assign djp_f = djp_f | plus: 1 %}{% unless appl %}{% assign djp_r = djp_r | plus: 1 %}{% endunless %}
+    {% endcase %}
+  {% endfor %}
+  {% assign tot_f = kr_f | plus: pct | plus: us_f | plus: ep_f | plus: cn_f | plus: jp_f %}
+  {% assign tot_r = kr_r | plus: us_r | plus: ep_r | plus: cn_r | plus: jp_r %}
+  {% assign dtot_f = dkr_f | plus: dpct | plus: dus_f | plus: dep_f | plus: dcn_f | plus: djp_f %}
+  {% assign dtot_r = dkr_r | plus: dus_r | plus: dep_r | plus: dcn_r | plus: djp_r %}
+  {% assign note_f = "" %}{% assign note_r = "" %}
+  {% if dkr_f > 0 %}{% capture note_f %}{{ note_f }}, KR {{ dkr_f }}{% endcapture %}{% endif %}
+  {% if dpct > 0 %}{% capture note_f %}{{ note_f }}, PCT {{ dpct }}{% endcapture %}{% endif %}
+  {% if dus_f > 0 %}{% capture note_f %}{{ note_f }}, US {{ dus_f }}{% endcapture %}{% endif %}
+  {% if dep_f > 0 %}{% capture note_f %}{{ note_f }}, EP {{ dep_f }}{% endcapture %}{% endif %}
+  {% if dcn_f > 0 %}{% capture note_f %}{{ note_f }}, CN {{ dcn_f }}{% endcapture %}{% endif %}
+  {% if djp_f > 0 %}{% capture note_f %}{{ note_f }}, JP {{ djp_f }}{% endcapture %}{% endif %}
+  {% if dkr_r > 0 %}{% capture note_r %}{{ note_r }}, KR {{ dkr_r }}{% endcapture %}{% endif %}
+  {% if dus_r > 0 %}{% capture note_r %}{{ note_r }}, US {{ dus_r }}{% endcapture %}{% endif %}
+  {% if dep_r > 0 %}{% capture note_r %}{{ note_r }}, EP {{ dep_r }}{% endcapture %}{% endif %}
+  {% if dcn_r > 0 %}{% capture note_r %}{{ note_r }}, CN {{ dcn_r }}{% endcapture %}{% endif %}
+  {% if djp_r > 0 %}{% capture note_r %}{{ note_r }}, JP {{ djp_r }}{% endcapture %}{% endif %}
   <details class="pat-summary">
     <summary>Summary</summary>
     <table>
       <thead><tr><th></th><th>Filed</th><th>Registered</th></tr></thead>
       <tbody>
-        {% if kr_f > 0 %}<tr><th>Korea (KR)</th><td>{{ kr_f }}</td><td>{{ kr_r }}</td></tr>{% endif %}
-        {% if pct > 0 %}<tr><th>PCT</th><td>{{ pct }}</td><td></td></tr>{% endif %}
-        {% if us_f > 0 %}<tr><th>United States (US)</th><td>{{ us_f }}</td><td>{{ us_r }}</td></tr>{% endif %}
-        {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td>{{ ep_f }}</td><td>{{ ep_r }}</td></tr>{% endif %}
-        {% if cn_f > 0 %}<tr><th>China (CN)</th><td>{{ cn_f }}</td><td>{{ cn_r }}</td></tr>{% endif %}
-        {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td>{{ jp_f }}</td><td>{{ jp_r }}</td></tr>{% endif %}
+        {% if kr_f > 0 %}<tr><th>Korea (KR)</th><td>{{ kr_f }}{% if dkr_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ kr_r }}{% if dkr_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
+        {% if pct > 0 %}<tr><th>PCT</th><td>{{ pct }}{% if dpct > 0 %}<sup>*</sup>{% endif %}</td><td></td></tr>{% endif %}
+        {% if us_f > 0 %}<tr><th>United States (US)</th><td>{{ us_f }}{% if dus_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ us_r }}{% if dus_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
+        {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td>{{ ep_f }}{% if dep_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ ep_r }}{% if dep_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
+        {% if cn_f > 0 %}<tr><th>China (CN)</th><td>{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
+        {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td>{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
+        <tr class="total"><th>Total</th><td>{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</td></tr>
       </tbody>
     </table>
+    {% if dtot_f > 0 or dtot_r > 0 %}
+    <p class="pat-note">{% if dtot_f > 0 %}* Includes {{ dtot_f }} divisional filings ({{ note_f | remove_first: ", " }}){% endif %}{% if dtot_r > 0 %}<br>** Includes {{ dtot_r }} divisional registrations ({{ note_r | remove_first: ", " }}){% endif %}</p>
+    {% endif %}
   </details>
   <section class="section">
     <ol class="pub-list">
       {% for p in site.data.patents %}
       <li>
-        <p class="pub-title">{{ p.title }}</p>
+        {% assign no = total | minus: forloop.index0 %}
+        <p class="pub-title"><span class="pat-no">{{ no }}.</span> {{ p.title }}</p>
         <ul class="pat-lines">{% for l in p.lines %}<li>{{ l }}</li>{% endfor %}</ul>
         {% if p.divisional %}<p class="pat-div">Divisional</p>
         <ul class="pat-lines">{% for l in p.divisional %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}
