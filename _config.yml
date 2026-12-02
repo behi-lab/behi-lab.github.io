@@ -1,0 +1,23 @@
+title: BEHI Lab
+lab_name: Biomedical Engineering & Health Informatics Laboratory
+affiliation: Asan Medical Center College of Medicine, University of Ulsan
+description: Biomedical Engineering & Health Informatics Laboratory, Asan Medical Center College of Medicine, University of Ulsan
+# url and baseurl are left unset on purpose. GitHub Pages fills them in,
+# so the site works both at the github.io preview address and at behi.ai.
+lang: en
+footer: "BEHI Lab © 2021 ALL RIGHTS RESERVED."
+
+contact:
+  phone: "+82 2 3010 2340"
+  email: "kjihoon2@naver.com"
+  address_lines:
+    - "AMC, Institute of Life Sciences 6th floor"
+    - "88 Olympic-ro 43-Gil, Songpa-gu, Seoul, Korea"
+    - "05505"
+
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
