@@ -41,7 +41,6 @@ permalink: /PATENT
       </tbody>
     </table>
   </details>
-  <nav class="year-nav" aria-label="Sections"><a href="#registered">Registered</a><a href="#pending">Pending</a></nav>
   {% assign kinds = "registered,pending" | split: "," %}
   {% for kind in kinds %}
   {% if kind == "registered" %}{% assign n = nreg %}{% else %}{% assign n = npen %}{% endif %}
