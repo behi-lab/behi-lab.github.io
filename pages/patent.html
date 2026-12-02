@@ -9,6 +9,38 @@ permalink: /PATENT
   {% for p in site.data.patents %}{% if p.registered %}{% assign nreg = nreg | plus: 1 %}{% else %}{% assign npen = npen | plus: 1 %}{% endif %}{% endfor %}
   {% assign total = nreg | plus: npen %}
   {% if total > 0 %}
+  {% comment %} Summary counts are computed from the filing lines: a line with "Appl." is filed only, other lines are filed and registered. {% endcomment %}
+  {% assign alltext = "" %}
+  {% for p in site.data.patents %}{% capture alltext %}{{ alltext }}|{{ p.lines | join: "|" }}{% if p.divisional %}|{{ p.divisional | join: "|" }}{% endif %}{% endcapture %}{% endfor %}
+  {% assign all = alltext | split: "|" %}
+  {% assign kr_f = 0 %}{% assign kr_r = 0 %}{% assign us_f = 0 %}{% assign us_r = 0 %}{% assign ep_f = 0 %}{% assign ep_r = 0 %}{% assign cn_f = 0 %}{% assign cn_r = 0 %}{% assign jp_f = 0 %}{% assign jp_r = 0 %}{% assign pct = 0 %}
+  {% for l in all %}
+    {% assign c3 = l | slice: 0, 3 %}
+    {% if c3 == "PCT" %}{% assign pct = pct | plus: 1 %}{% continue %}{% endif %}
+    {% if l contains "Appl." %}{% assign r = 0 %}{% else %}{% assign r = 1 %}{% endif %}
+    {% assign c2 = l | slice: 0, 2 %}
+    {% case c2 %}
+      {% when "KR" %}{% assign kr_f = kr_f | plus: 1 %}{% assign kr_r = kr_r | plus: r %}
+      {% when "US" %}{% assign us_f = us_f | plus: 1 %}{% assign us_r = us_r | plus: r %}
+      {% when "EP" %}{% assign ep_f = ep_f | plus: 1 %}{% assign ep_r = ep_r | plus: r %}
+      {% when "CN" %}{% assign cn_f = cn_f | plus: 1 %}{% assign cn_r = cn_r | plus: r %}
+      {% when "JP" %}{% assign jp_f = jp_f | plus: 1 %}{% assign jp_r = jp_r | plus: r %}
+    {% endcase %}
+  {% endfor %}
+  <details class="pat-summary">
+    <summary>Summary</summary>
+    <table>
+      <thead><tr><th></th><th>Filed</th><th>Registered</th></tr></thead>
+      <tbody>
+        {% if kr_f > 0 %}<tr><th>Korea (KR)</th><td>{{ kr_f }}</td><td>{{ kr_r }}</td></tr>{% endif %}
+        {% if pct > 0 %}<tr><th>PCT</th><td>{{ pct }}</td><td></td></tr>{% endif %}
+        {% if us_f > 0 %}<tr><th>United States (US)</th><td>{{ us_f }}</td><td>{{ us_r }}</td></tr>{% endif %}
+        {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td>{{ ep_f }}</td><td>{{ ep_r }}</td></tr>{% endif %}
+        {% if cn_f > 0 %}<tr><th>China (CN)</th><td>{{ cn_f }}</td><td>{{ cn_r }}</td></tr>{% endif %}
+        {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td>{{ jp_f }}</td><td>{{ jp_r }}</td></tr>{% endif %}
+      </tbody>
+    </table>
+  </details>
   <nav class="year-nav" aria-label="Sections"><a href="#registered">Registered</a><a href="#pending">Pending</a></nav>
   {% assign kinds = "registered,pending" | split: "," %}
   {% for kind in kinds %}
