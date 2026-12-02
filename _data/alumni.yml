@@ -27,7 +27,7 @@
       field: Statistics
       next: McMaster University
     - name: Lionell Park
-      degree: MS Candidate
+      degree: MS
       field: Medical Engineering
       next: Medipixel
     - name: Minjeong Seo
@@ -63,6 +63,9 @@
     - name: Seoyoun Park
       degree: MS
       field: Chemical Engineering & Material Science
+    - name: Changwan Kang
+      degree: MS
+      field: Artificial Intelligence
 
 - group: Radiographer
   people:
