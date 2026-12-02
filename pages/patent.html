@@ -67,13 +67,13 @@ permalink: /PATENT
     <table>
       <thead><tr><th></th><th>Filed</th><th>Registered</th></tr></thead>
       <tbody>
-        {% if kr_f > 0 %}<tr><th>Korea (KR)</th><td>{{ kr_f }}{% if dkr_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ kr_r }}{% if dkr_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
-        {% if pct > 0 %}<tr><th>PCT</th><td>{{ pct }}{% if dpct > 0 %}<sup>*</sup>{% endif %}</td><td></td></tr>{% endif %}
-        {% if us_f > 0 %}<tr><th>United States (US)</th><td>{{ us_f }}{% if dus_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ us_r }}{% if dus_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
-        {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td>{{ ep_f }}{% if dep_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ ep_r }}{% if dep_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
-        {% if cn_f > 0 %}<tr><th>China (CN)</th><td>{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
-        {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td>{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</td></tr>{% endif %}
-        <tr class="total"><th>Total</th><td>{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</td><td>{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</td></tr>
+        {% if kr_f > 0 %}<tr><th>Korea (KR)</th><td><span class="n">{{ kr_f }}{% if dkr_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ kr_r }}{% if dkr_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if pct > 0 %}<tr><th>PCT</th><td><span class="n">{{ pct }}{% if dpct > 0 %}<sup>*</sup>{% endif %}</span></td><td></td></tr>{% endif %}
+        {% if us_f > 0 %}<tr><th>United States (US)</th><td><span class="n">{{ us_f }}{% if dus_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ us_r }}{% if dus_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if ep_f > 0 %}<tr><th>Europe (EP)</th><td><span class="n">{{ ep_f }}{% if dep_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ ep_r }}{% if dep_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if cn_f > 0 %}<tr><th>China (CN)</th><td><span class="n">{{ cn_f }}{% if dcn_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ cn_r }}{% if dcn_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        {% if jp_f > 0 %}<tr><th>Japan (JP)</th><td><span class="n">{{ jp_f }}{% if djp_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ jp_r }}{% if djp_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>{% endif %}
+        <tr class="total"><th>Total</th><td><span class="n">{{ tot_f }}{% if dtot_f > 0 %}<sup>*</sup>{% endif %}</span></td><td><span class="n">{{ tot_r }}{% if dtot_r > 0 %}<sup>**</sup>{% endif %}</span></td></tr>
       </tbody>
     </table>
     {% if dtot_f > 0 or dtot_r > 0 %}
