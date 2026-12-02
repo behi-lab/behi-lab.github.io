@@ -139,6 +139,11 @@ a { color: inherit; }
 .pat-summary th, .pat-summary td { padding: 7px 0; border-top: 1px solid var(--line); text-align: right; }
 .pat-summary th:first-child { text-align: left; font-weight: 400; }
 .pat-summary thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 400; }
+.pat-summary td { position: relative; padding-right: 16px; }
+.pat-summary sup { position: absolute; right: 0; top: 7px; font-size: 10px; color: var(--muted); }
+.pat-summary tr.total th, .pat-summary tr.total td { font-weight: 600; border-top: 1px solid var(--text); }
+.pat-note { margin: -6px 0 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pat-no { color: var(--muted); font-weight: 400; margin-right: 4px; }
 .pat-div { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* Awards */
