@@ -13,7 +13,7 @@ permalink: /COLLABORATOR
       <article class="person">
         <h3>{{ p.name }}</h3>
         {% if p.field %}<p>{{ p.field }}</p>{% endif %}
-        {% if p.url %}<p class="email"><a href="{{ p.url }}" rel="noopener">{{ p.url | remove: "https://" | remove: "http://" | remove: "/" }}</a></p>{% endif %}
+        {% if p.url %}<p class="url"><a href="{{ p.url }}" rel="noopener">{{ p.url | remove: "https://" | remove: "http://" | remove: "/" }}</a></p>{% endif %}
       </article>
       {% endfor %}
     </div>

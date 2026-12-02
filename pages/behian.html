@@ -8,16 +8,11 @@ permalink: /BEHIAN
   {% for g in site.data.members %}
   <section class="section">
     <h2>{{ g.group }}</h2>
-    <div class="people-grid">
+    <ul class="people-list">
       {% for p in g.people %}
-      <article class="person">
-        <h3>{{ p.name }}</h3>
-        {% if p.degree %}<p>{{ p.degree }}</p>{% endif %}
-        {% if p.field %}<p>{{ p.field }}</p>{% endif %}
-        {% if p.email %}<p class="email">{{ p.email | replace: "@", "✉" }}</p>{% endif %}
-      </article>
+      <li><span class="name">{{ p.name }}</span>{% if p.degree %}<span class="role">{{ p.degree }}</span>{% endif %}</li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
   {% endfor %}
 </div>
