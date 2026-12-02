@@ -5,6 +5,7 @@
 #   KR registration: 'KR 10-1234567 (2024.01.01)'
 #   Other countries: registration number and date, or 'US Appl. ...' while pending.
 # divisional: filings split from the original, listed the same way.
+# transferred: true for patents with completed technology transfer (KR patent). Shows the TRANSFERRED label.
 # The summary table counts these lines automatically.
 
 - title: "다중 혈관조영 영상 기반 중심선 높이 추정을 이용한 관상동맥 압력 보정 방법 및 장치"
@@ -89,6 +90,7 @@
 
 - title: "신경망을 이용한 심전도신호 분석방법 및 이를 위한 심전도신호 분석장치"
   filed: 2022-09-07
+  transferred: true
   lines:
     - "KR Appl. 10-2022-0113668 (2022.09.07)"
     - "KR 10-2745594 (2024.12.18)"
@@ -120,6 +122,7 @@
 
 - title: "병변 결정 방법 및 장치"
   filed: 2022-03-31
+  transferred: true
   lines:
     - "KR Appl. 10-2022-0040597 (2022.03.31)"
     - "KR 10-2479645 (2022.12.16)"
@@ -136,6 +139,7 @@
 
 - title: "생체 신호 처리 장치 및 방법"
   filed: 2021-10-29
+  transferred: true
   lines:
     - "KR Appl. 10-2021-0147057 (2021.10.29)"
     - "KR 10-2703835 (2024.09.02)"
@@ -151,12 +155,14 @@
 
 - title: "연속 체온 모니터링을 위한 장치 및 방법"
   filed: 2021-07-23
+  transferred: true
   lines:
     - "KR Appl. 10-2021-0097013 (2021.07.23)"
     - "KR 10-2591282 (2023.10.16)"
 
 - title: "혈관 분할에 기초하여 혈관 영상을 처리하는 방법 및 장치"
   filed: 2021-07-01
+  transferred: true
   lines:
     - "KR Appl. 10-2021-0086439 (2021.07.01)"
     - "KR 10-2425857 (2022.07.22)"
@@ -184,6 +190,7 @@
 
 - title: "복수의 예측 결과를 활용한 혈관 영상 추출 방법 및 장치"
   filed: 2020-11-30
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0164903 (2020.11.30)"
     - "KR 10-2521660 (2023.04.10)"
@@ -192,6 +199,7 @@
 
 - title: "사용자 입력에 기초하여 혈관 영상을 처리하는 방법 및 장치"
   filed: 2020-06-02
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0066266 (2020.06.02)"
     - "KR 10-2399510 (2022.05.13)"
@@ -205,6 +213,7 @@
 
 - title: "자동으로 혈관 영상을 처리하는 방법 및 장치"
   filed: 2020-06-02
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0066267 (2020.06.02)"
     - "KR 10-2395873 (2022.05.03)"
@@ -230,12 +239,14 @@
 
 - title: "시술도구 제어 장치 및 방법"
   filed: 2020-03-06
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0028169 (2020.03.06)"
     - "KR 10-2402850 (2022.05.24)"
 
 - title: "혈관 영상에 기초한 주요 혈관 영역 추출 방법 및 장치"
   filed: 2020-02-10
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0015856 (2020.02.10)"
     - "KR 10-2375775 (2022.03.14)"
@@ -251,6 +262,7 @@
 
 - title: "혈관 영상으로부터 혈관 영역 및 의료도구 선단부 영역을 구분하여 추출하는 방법 및 장치"
   filed: 2020-02-10
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0015858 (2020.02.10)"
     - "KR 10-2375776 (2022.03.14)"
@@ -260,6 +272,7 @@
 
 - title: "혈관 내 의료 도구 삽입 장치를 위한 가이드 데이터 제공 방법 및 장치"
   filed: 2020-02-10
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0015857 (2020.02.10)"
     - "KR 10-2356341 (2022.01.24)"
@@ -267,6 +280,7 @@
 
 - title: "의료 도구 제어 장치의 동작을 결정하기 위한 기계 학습 모델을 트레이닝하는 방법 및 장치"
   filed: 2020-02-10
+  transferred: true
   lines:
     - "KR Appl. 10-2020-0015859 (2020.02.10)"
     - "KR 10-2299530 (2021.09.01)"
@@ -276,6 +290,7 @@
 
 - title: "구조화된 혈관 분지 정보에 기초한 의료 시술 히스토리 검색 방법"
   filed: 2019-11-12
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0144205 (2019.11.12)"
     - "KR 10-2310740 (2021.10.01)"
@@ -283,6 +298,7 @@
 
 - title: "가이드와이어 이동 장치의 제어 방법 및 장치"
   filed: 2019-11-12
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0144193 (2019.11.12)"
     - "KR 10-2296478 (2021.08.26)"
@@ -296,6 +312,7 @@
 
 - title: "가이드와이어 접촉상태 추정 장치 및 방법"
   filed: 2019-05-23
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0060727 (2019.05.23)"
     - "KR 10-2238991 (2021.04.06)"
@@ -307,18 +324,21 @@
 
 - title: "가이드와이어의 내비게이션 장치 및 방법"
   filed: 2019-05-07
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0053039 (2019.05.07)"
     - "KR 10-2242127 (2021.04.14)"
 
 - title: "가이드와이어의 회전 제어 장치 및 방법"
   filed: 2019-04-30
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0050764 (2019.04.30)"
     - "KR 10-2249644 (2021.05.03)"
 
 - title: "가이드와이어의 진행 경로 평가 장치 및 방법"
   filed: 2019-04-30
+  transferred: true
   lines:
     - "KR Appl. 10-2019-0050785 (2019.04.30)"
     - "KR 10-2235892 (2021.03.30)"
