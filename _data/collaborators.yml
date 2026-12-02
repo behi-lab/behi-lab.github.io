@@ -1,0 +1,31 @@
+# COLLABORATOR page: /COLLABORATOR
+# url is optional
+
+- group: MD collaborators - AMC
+  people:
+    - name: Younghak Kim
+      field: Cardiology
+    - name: Jung-Min Ahn
+      field: Cardiology
+    - name: Pil Hyung Lee
+      field: Cardiology
+    - name: Do-Yoon Kang
+      field: Cardiology
+    - name: Soo-jin Kang
+      field: Cardiology
+    - name: Jung-ho Ahn
+      field: Otorhinolaryngology-Head and Neck Surgery
+    - name: Sang Hoon Song
+      field: Urology
+
+- group: MD collaborators - CNUH
+  people:
+    - name: Jae-Hyung Roh
+      field: Cardiology
+    - name: Minsu Kim
+      field: Cardiology
+
+- group: Industry collaborators
+  people:
+    - name: Medipixel
+      url: https://medipixel.io/

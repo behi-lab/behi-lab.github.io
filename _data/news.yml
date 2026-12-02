@@ -1,0 +1,11 @@
+# NEWS page: /NEWS
+# The menu item appears automatically once this list has at least one entry.
+# Newest first. Delete the [] line below and add entries like this:
+#
+# - date: 2026-12-01
+#   title: "Paper accepted in ..."
+#   text: "Short description."
+#   link: https://doi.org/...      # optional
+#   image: /assets/img/news/xxx.jpg # optional
+
+[]

@@ -1,0 +1,50 @@
+# AWARDS page: /AWARDS
+# Newest first. Put certificate images in assets/img/awards/.
+# recipient, image, link are optional.
+
+- date: 2025-06-14
+  org: 대한소아재활·발달의학회
+  title: 학술상
+  image: /assets/img/awards/2025-kspr.jpg
+
+- date: 2024-03-06
+  org: 범부처전주기의료기기연구개발사업단
+  title: 표창장
+  image: /assets/img/awards/2024-kmdf.jpg
+
+- date: 2023-04-08
+  org: 대한소아비뇨의학회
+  title: 우수논문상
+  image: /assets/img/awards/2023-kspu.jpg
+
+- date: 2022-12-10
+  recipient: 서민정, 유병준 연구원
+  org: 제8기 의료정보분석 전문가심화과정
+  title: 최우수상
+  image: /assets/img/awards/2022-mida8.jpg
+
+- date: 2022-10-22
+  recipient: 송상훈 교수님
+  org: APAPU 2022
+  title: Best Presentation Award, Diamond Prize
+  image: /assets/img/awards/2022-apapu.jpg
+  link: https://medicaldaily.co.kr/news/15121
+  link_text: 관련 기사
+
+- date: 2021-11-05
+  recipient: 송상훈 교수님
+  org: 대한비뇨의학회
+  title: 73차 학술대회 우수 초록
+  image: /assets/img/awards/2021-kua.jpg
+
+- date: 2021-08-07
+  recipient: 채지혜 연구원
+  org: 제5기 의료정보분석 전문가심화과정
+  title: 최우수상
+  image: /assets/img/awards/2021-mida5.jpg
+
+- date: 2019-07-12
+  recipient: 양현경 연구원
+  org: 대한의료정보학회 학술상
+  title: 우수 포스터상
+  image: /assets/img/awards/2019-kosmi.jpg

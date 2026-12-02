@@ -1,0 +1,11 @@
+# PROJECT page: /PROJECT
+# The menu item appears automatically once this list has at least one entry.
+# Delete the [] line below and add entries like this:
+#
+# - title: "Development of ..."
+#   funder: "Ministry of Health and Welfare"
+#   period: "2024.04 - 2027.12"
+#   role: Principal Investigator
+#   description: "One or two sentences about the project."
+
+[]

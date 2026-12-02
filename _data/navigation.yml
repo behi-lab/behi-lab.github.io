@@ -1,0 +1,30 @@
+# Top menu. An item with "data" is hidden while that _data file is empty.
+
+- title: PEOPLE
+  children:
+    - title: BEHIAN
+      url: /BEHIAN
+    - title: ALUMNI
+      url: /ALUMNI
+    - title: COLLABORATOR
+      url: /COLLABORATOR
+
+- title: ACHIEVEMENT
+  children:
+    - title: JOURNAL AND CONFERENCE
+      url: /JOURNAL-AND-CONFERENCE
+    - title: AWARDS
+      url: /AWARDS
+    - title: PATENT
+      url: /PATENT
+      data: patents
+    - title: PROJECT
+      url: /PROJECT
+      data: projects
+
+- title: NEWS
+  url: /NEWS
+  data: news
+
+- title: CONTACT
+  url: /CONTACT

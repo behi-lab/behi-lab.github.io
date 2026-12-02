@@ -1,0 +1,71 @@
+# BEHIAN (current members) page: /BEHIAN
+# Each group has a heading and a list of people.
+# email is shown with ✉ instead of @ to reduce spam.
+
+- group: Principal Investigator
+  people:
+    - name: Jihoon Kweon
+      degree: Ph.D., Associate Professor
+      field: Mechanical Engineering (Computational Fluid Mechanics)
+      email: kjihoon2@amc.seoul.kr
+
+- group: Engineer
+  people:
+    - name: Keunwoo Park
+      degree: BS, Researcher
+      field: Astronomy
+      email: kwpark0812@amc.seoul.kr
+    - name: Beomsu Kim
+      degree: BS, Researcher
+      field: Computer Science
+      email: bs2103@amc.seoul.kr
+    - name: Hyojin Ko
+      degree: MS, Researcher
+      field: School of Computing
+      email: 2rhgywls@amc.seoul.kr
+    - name: Changwan Kang
+      degree: MS, Researcher
+      field: Artificial Intelligence
+      email: kcw960603@amc.seoul.kr
+    - name: Minjee Koo
+      degree: MS, Researcher
+      field: Computer Science and Engineering
+      email: kmjsmw04019@amc.seoul.kr
+    - name: Yoojin Lee
+      degree: BA, Researcher
+      field: Data Science
+      email: ylee0827@amc.seoul.kr
+    - name: Seoyoun Park
+      degree: MS, Researcher
+      field: Chemical Engineering & Material Science
+      email: seoyoun@amc.seoul.kr
+    - name: Hyeonji Ha
+      degree: MS, Researcher
+      field: Data Science
+      email: hhj0825@amc.seoul.kr
+
+- group: Radiographer
+  people:
+    - name: Wanyeong Kim
+      degree: Radiographer
+      field: Radiology
+      email: wy0125@amc.seoul.kr
+    - name: Kahee Jang
+      degree: Radiographer
+      field: Radiology
+      email: jkh0710@amc.seoul.kr
+    - name: Yumi Choi
+      degree: Radiographer
+      field: Radiology
+      email: cym0112@amc.seoul.kr
+    - name: Jihyun Yoon
+      degree: Radiographer
+      field: Radiology
+      email: yjh0302@amc.seoul.kr
+
+- group: Administrator
+  people:
+    - name: Yeyoung Choi
+      degree: Administrator
+      field: Medical Management
+      email: cyy1217@amc.seoul.kr

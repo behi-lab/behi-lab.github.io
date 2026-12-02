@@ -1,0 +1,81 @@
+# ALUMNI page: /ALUMNI
+# next: where the person went after the lab (optional)
+
+- group: Engineer
+  people:
+    - name: Su Yang
+      degree: MS, Researcher
+      field: Medical Engineering
+      next: Seoul National University
+    - name: Jaehee Hur
+      degree: MS, Researcher
+      field: Information Technology Engineering
+      next: GC Pharma Corporation
+    - name: Hyeonkyeong Yang
+      degree: MS, Researcher
+      field: Industrial Engineering
+      next: PwC consulting
+    - name: Dongjun Kim
+      degree: MS, Researcher
+      field: Medical Engineering
+      next: National Institute of Food and Drug Safety Evaluation
+    - name: Yunjeong Lee
+      degree: MS, Researcher
+      field: Applied Mathematics
+    - name: Inwook Back
+      degree: MS, Researcher
+      field: Statistics
+      next: McMaster University
+    - name: Lionell Park
+      degree: MS Candidate, Researcher
+      field: Medical Engineering
+      next: Medipixel
+    - name: Minjeong Seo
+      degree: BS, Researcher
+      field: Biomedical Engineering
+    - name: Young In Kim
+      degree: Ph.D. Candidate, Researcher
+      field: Information Display
+    - name: Byungjun Yu
+      degree: BS, Researcher
+      field: Computer Science and Engineering
+    - name: Hyejung Youn
+      degree: MPH, Researcher
+      field: Public Health
+    - name: Hyunseol Lee
+      degree: BS, Researcher
+      field: Computer Science
+    - name: Jaebum Yang
+      degree: BS, Researcher
+      field: Computer Science
+    - name: Seohee Kim
+      degree: MS, Researcher
+      field: Biomedical Engineering
+    - name: Jihye Chae
+      degree: MS, Researcher
+      field: Statistics
+    - name: Seokjun Hwang
+      degree: BS, Researcher
+      field: Chemical Engineering
+    - name: Hojae Lee
+      degree: MS, Researcher
+      field: Regulatory Science
+
+- group: Radiographer
+  people:
+    - name: Yunhee Lee
+      degree: Radiographer
+      field: Radiology
+    - name: Yoojung Kim
+      degree: Radiographer
+      field: Radiology
+    - name: Jeongyeon Mo
+      degree: Radiographer
+      field: Radiology
+
+- group: Administrator
+  people:
+    - name: Yunyeong Choi
+      degree: Administrator
+    - name: Hyunjung Ahn
+      degree: Administrator
